@@ -38,7 +38,7 @@ hooks = [{ id = "uv-lock" }]
 
 [[repos]]
 repo = "https://github.com/astral-sh/ty-pre-commit"
-rev = "53d9c26363b275be71a9342a87d55c0d1825cc06"  # frozen: v0.0.107
+rev = "22c2950f1fa39cfbf1d44b790dbf624c9ca032c8"  # frozen: v1.3.0
 hooks = [{ id = "ty" }]
 
 [[repos]]
