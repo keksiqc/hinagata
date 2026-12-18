@@ -1,0 +1,46 @@
+name: Workflow security analysis
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/**"
+      - ".github/arbitre.y*ml"
+      - ".github/arbitre-baseline.json"
+      - ".github/dependabot.y*ml"
+      - "**/action.y*ml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/**"
+      - ".github/arbitre.y*ml"
+      - ".github/arbitre-baseline.json"
+      - ".github/dependabot.y*ml"
+      - "**/action.y*ml"
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arbitre:
+    name: Run Arbitre
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read  # Check out the repository
+      security-events: write  # Upload SARIF results to code scanning
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run Arbitre
+        uses: jdx/arbitre@89e2bcc95c89e7d4509061a19636c436f808a726  # v3.0.0
+        with:
+          online: true
+          advanced-security: ${{ github.event.repository.private == false || vars.CODE_SECURITY_ENABLED == 'true' }}

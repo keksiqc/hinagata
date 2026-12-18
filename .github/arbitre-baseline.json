@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "file": ".github/workflows/ci.yaml",
+      "rule": "pipeline-without-pipefail",
+      "fingerprint": "c694375561797c5e",
+      "context": "629bc2dcfaecfc1c",
+      "occurrence": 0,
+      "message": "failure of \"uv\" is hidden in the pipeline \"uv run coverage report | tee -a \\\"$GITHUB_STEP_SUMMARY\\\"\" because the default shell runs \"bash -e {0}\" without pipefail. add \"set -o pipefail\" before the pipeline or use \"shell: bash\", which runs with pipefail"
+    }
+  ]
+}

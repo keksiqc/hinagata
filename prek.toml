@@ -50,3 +50,16 @@ hooks = [{ id = "ruff-format" }, { id = "ruff-check", args = ["--fix"] }]
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
 rev = "1066584123cce44a99b4818c2b2c4a7e732ff8e9"  # frozen: v1.11.3
 hooks = [{ id = "tombi-format" }, { id = "tombi-lint" }]
+
+[[repos]]
+repo = "local"
+hooks = [
+  {
+    id = "arbitre",
+    name = "Lint GitHub Actions files",
+    entry = "arbitre",
+    language = "python",
+    additional_dependencies = ["arbitre==3.0.0"],
+    files = '^(?:\.github/(?:workflows/(?:[^/]+\.ya?ml|actions\.lock)|dependabot\.ya?ml)|(?:.*/)?action\.ya?ml)$'
+  },
+]

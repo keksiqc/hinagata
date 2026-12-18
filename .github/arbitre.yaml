@@ -1,0 +1,2 @@
+# Record existing findings when switching linters; keep all rules enabled for new findings.
+baseline: auto
